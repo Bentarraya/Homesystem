@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "author": "M Bentar Raya T",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -308.34,
+      "left": -300.7,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -236.86,
+      "left": -105.37,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn1",
+      "top": -242.2,
+      "left": 115.2,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn2",
+      "top": -203.8,
+      "left": 115.2,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn3",
+      "top": -165.4,
+      "left": 115.2,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -258.9, "left": 13.8, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": -268.6, "left": 220.8, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay2", "top": -211, "left": 220.8, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay3", "top": -153.4, "left": 220.8, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -282, "left": 378.2, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -224.4,
+      "left": 378.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": -166.8,
+      "left": 378.2,
+      "attrs": { "color": "red" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:5V", "oled1:VCC", "red", [ "v19.05", "h38.4", "v-153.45", "h57.45" ] ],
+    [ "esp:GND.1", "oled1:GND", "black", [ "h28.65", "v-144.15", "h105.75" ] ],
+    [ "esp:21", "oled1:SDA", "green", [ "v-19.2", "h239.93" ] ],
+    [ "oled1:SCL", "esp:22", "green", [ "v-48", "h-258.9", "v28.8" ] ],
+    [ "dht1:VCC", "esp:5V", "red", [ "v9.6", "h-182.4" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v19.2", "h-259.2" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v28.8", "h-163.1", "v-144", "h-86.4" ] ],
+    [ "dht1:VCC", "relay1:VCC", "red", [ "v9.6", "h192" ] ],
+    [ "relay1:VCC", "relay2:VCC", "red", [ "h-9.6", "v57.6" ] ],
+    [ "relay2:VCC", "relay3:VCC", "red", [ "h-9.6", "v57.6", "h9.6" ] ],
+    [ "relay3:GND", "relay2:GND", "black", [ "h-19.2", "v-58" ] ],
+    [ "relay2:GND", "relay1:GND", "black", [ "h-19.2", "v-58" ] ],
+    [ "relay1:GND", "esp:GND.1", "black", [ "h-19.2", "v153.2", "h-403.2" ] ],
+    [ "relay1:COM", "relay2:COM", "green", [ "h20.4", "v56.2" ] ],
+    [ "relay3:COM", "relay2:COM", "green", [ "h20.4", "v-59" ] ],
+    [ "relay3:NO", "led3:A", "green", [ "h0" ] ],
+    [ "led2:A", "relay2:NO", "green", [ "v0" ] ],
+    [ "relay1:NO", "led1:A", "green", [ "h0" ] ],
+    [ "led1:C", "led2:C", "green", [ "v0", "h-9.2", "v57.6" ] ],
+    [ "led2:C", "led3:C", "green", [ "v0", "h-9.2", "v57.6" ] ],
+    [ "relay1:VCC", "relay1:COM", "red", [ "h0", "v-28.8", "h134.4", "v38.4" ] ],
+    [ "btn1:2.l", "relay3:GND", "green", [ "v10", "h48", "v-47.6" ] ],
+    [ "led3:C", "btn1:2.l", "green", [ "v57.6", "h-278" ] ],
+    [ "btn2:2.l", "relay3:GND", "green", [ "h0", "v10", "h48", "v-38.4" ] ],
+    [ "btn3:2.l", "relay3:GND", "green", [ "h0", "v10", "h48", "v-124.8" ] ],
+    [
+      "esp:15",
+      "relay1:IN",
+      "green",
+      [ "v-38.4", "h-182.4", "v220.8", "v-38.4", "h556.8", "v-124.6" ]
+    ],
+    [ "esp:16", "relay2:IN", "green", [ "v-48", "h-153.6", "v201.6", "h556.8", "v-76.6" ] ],
+    [ "relay3:IN", "esp:17", "green", [ "h-57.6", "v38.2", "h-547.2", "v-230.4", "h153.6" ] ],
+    [ "esp:18", "btn1:1.l", "green", [ "v-67.2", "h-144", "v249.6", "h499.2", "v-172.8" ] ],
+    [ "btn2:1.l", "esp:19", "green", [ "h-19.2", "v144", "h-499.2", "v-268.8", "h144" ] ],
+    [ "esp:33", "btn3:1.l", "green", [ "v105.45", "h345.6", "v-115.2" ] ]
+  ],
+  "dependencies": {}
+}
